@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentio - Your Mood & Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="app-container">
+        <nav class="side-nav">
+            <img src="https://image2url.com/r2/default/images/1768756509700-f7ac32bb-3172-45a8-9b50-a62d92b958f5.png"
+                alt="Logo" class="logo-img">
+            <div class="nav-links">
+                <button class="nav-link active" data-target="log-section">
+                    <span class="nav-icon">✨</span> Log Mood
+                </button>
+                <button class="nav-link" data-target="pixel-section">
+                    <span class="nav-icon">📊</span> Pixels
+                </button>
+                <button class="nav-link" data-target="journal-section">
+                    <span class="nav-icon">📓</span> Journal
+                </button>
+            </div>
+        </nav>
+
+        <main class="content">
+
+            <section id="log-section" class="tab-content glass-panel active">
+                <h2>How are you today?</h2>
+                <p class="subtitle">Select the emotion that best describes your current state.</p>
+                <div class="mood-selector">
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Surprised" data-color="#e82525"
+                            title="Surprised">😯</button>
+                        <span class="mood-label">Surprised</span>
+                    </div>
+
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Happy" data-color="#fe7b28" title="Happy">😊</button>
+                        <span class="mood-label">Happy</span>
+                    </div>
+
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Sad" data-color="#f5d061" title="Sad">😢</button>
+                        <span class="mood-label">Sad</span>
+                    </div>
+
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Stressed" data-color="#2cd606" title="Stressed">😖</button>
+                        <span class="mood-label">Stressed</span>
+                    </div>
+
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Fear" data-color="#34d5fd" title="Scared">😨</button>
+                        <span class="mood-label">Scared</span>
+                    </div>
+
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Anger" data-color="#3758fb" title="Anger">😡</button>
+                        <span class="mood-label">Angry</span>
+                    </div>
+
+                    <div class="mood-item">
+                        <button class="mood-btn" data-mood="Peaceful" data-color="#cb25fe" title="peaceful">😇</button>
+                        <span class="mood-label">Blessed</span>
+                    </div>
+                </div>
+
+                <textarea id="mood-note" class="glass-input"
+                    placeholder="Write a short note about your mood..."></textarea>
+                <button id="save-mood" class="primary-btn glass-btn">Save Daily Mood</button>
+            </section>
+
+            <section id="pixel-section" class="tab-content glass-panel">
+                <div class="pixel-controls">
+                    <h2>Your Year in Pixels</h2>
+                    <p id="month-display" class="highlight-text"></p>
+
+                    <div class="selectors">
+                        <select id="month-select" class="glass-input"></select>
+                        <select id="year-select" class="glass-input"></select>
+                    </div>
+
+                    <div class="view-toggle-container">
+                        <button id="toggle-view" class="secondary-btn glass-btn">View Full Year</button>
+                    </div>
+                </div>
+
+                <div class="legend glass-panel-sm">
+                    <span class="legend-item"><i style="background: #e82525"></i> Surprised</span>
+                    <span class="legend-item"><i style="background: #fe7b28"></i> Happy</span>
+                    <span class="legend-item"><i style="background: #f5d061"></i> Sad</span>
+                    <span class="legend-item"><i style="background: #2cd606"></i> Stressed</span>
+                    <span class="legend-item"><i style="background: #34d5fd"></i> Scared</span>
+                    <span class="legend-item"><i style="background: #3758fb"></i> Angry</span>
+                    <span class="legend-item"><i style="background: #cb25fe"></i> Blessed</span>
+                </div>
+
+                <div id="pixel-grid-container" class="grid-wrapper">
+                    <!-- Grid rendered by JS -->
+                </div>
+            </section>
+
+            <section id="journal-section" class="tab-content glass-panel">
+                <h2>Journal Entries</h2>
+                <div class="journal-form">
+                    <input type="text" id="journal-title" class="glass-input" placeholder="Title of your entry">
+                    <textarea id="journal-text" class="glass-input" placeholder="Start writing..."></textarea>
+                    <button id="save-journal" class="primary-btn glass-btn">Save Journal Entry</button>
+                </div>
+                <div id="journal-history" class="history-container"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
